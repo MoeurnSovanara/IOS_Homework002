@@ -27,22 +27,25 @@ struct ContentView: View {
             HStack {
                 VStack {
                     Text(display)
-                        .font(.title)
+                        .font(.system(size: 25, weight: .semibold))
                         .frame(maxWidth: .infinity, alignment: .leading)
+                        .foregroundStyle(.orange)
                     Spacer()
                 }
                 
                 VStack {
-                    Text(currentOperator ?? "")
-                        .font(.headline)
-                        .foregroundColor(.orange)
-                        .frame(maxWidth: .infinity, alignment: .trailing)
-                    
-                    Spacer()
-                    
-                    Text(currentInput.isEmpty ? "0" : currentInput)
-                        .font(.largeTitle)
-                        .frame(maxWidth: .infinity, alignment: .trailing)
+                    Group{
+                        Text(currentOperator ?? "")
+                            .font(.headline)
+                            .foregroundColor(.mint)
+                            .frame(maxWidth: .infinity, alignment: .trailing)
+                        
+                        Spacer()
+                        
+                        Text(currentInput.isEmpty ? "0" : currentInput)
+                            .font(.system(size: 35))
+                    }
+                    .frame(maxWidth: .infinity, alignment: .trailing)
                 }
             }.padding()
             
@@ -151,6 +154,7 @@ struct ContentView: View {
                 
                 display = formatResult(result)
                 previousValue = result
+                currentInput = ""
                 currentOperator = symbol
                 waitingForNewInput = true
             }
@@ -197,10 +201,9 @@ struct ContentView: View {
         if value.truncatingRemainder(dividingBy: 1) == 0 {
             return String(Int(value))
         } else {
-            return String(value)
+            return String(format: "%.2f", value)
         }
-    }
-}
+    }}
 
 #Preview {
     ContentView()
